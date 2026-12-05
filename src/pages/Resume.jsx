@@ -9,7 +9,7 @@ const Resume = () => {
 
   // Path to your resume in the public folder
   // Note: In Vite/React, files in 'public' are served at the root '/'
-  const resumeUrl = "/Sumit_Kumar_Resume.pdf";
+  const resumeUrl = "/Aditya_Kumar_Resume.pdf";
 
   return (
     <div className="w-full min-h-screen bg-black text-white font-space flex flex-col relative overflow-hidden">

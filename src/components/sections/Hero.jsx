@@ -126,7 +126,7 @@ const Hero = () => {
 
           <div>
             <a
-              href="/Sumit_Kumar_Resume.pdf"
+              href="/Aditya_Kumar_Resume.pdf"
               download="Aditya_Kumar_Resume.pdf"
               className="magnetic px-8 py-3 rounded-lg font-medium border flex items-center gap-2"
               style={{
