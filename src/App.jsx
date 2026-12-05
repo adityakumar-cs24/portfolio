@@ -10,6 +10,7 @@ import ParticleBackground from "./components/ui/ParticleBackground";
 import InteractiveOrbs from "./components/ui/InteractiveOrbs";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const CertificatesPage = lazy(() => import("./pages/Certificates"));
 
 const App = () => {
   useLenis();
@@ -28,6 +29,14 @@ const App = () => {
             element={
               <Suspense fallback={<div className="min-h-screen pt-24 text-center" style={{ color: 'var(--text-secondary)' }}>Loading dashboard...</div>}>
                 <Dashboard />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/certificates"
+            element={
+              <Suspense fallback={<div className="min-h-screen pt-24 text-center" style={{ color: 'var(--text-secondary)' }}>Loading certificates...</div>}>
+                <CertificatesPage />
               </Suspense>
             }
           />
