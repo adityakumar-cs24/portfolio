@@ -67,8 +67,8 @@ const Certificates = () => {
     ];
 
     return (
-        <div className="w-full min-h-screen flex justify-center" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}">
-            <div className="w-full max-w-7xl border-l border-r min-h-screen flex flex-col" style={{ borderColor: "var(--border-secondary)", backgroundColor: "var(--bg-primary)" }}">
+        <div className="w-full min-h-screen flex justify-center" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}>
+            <div className="w-full max-w-7xl border-l border-r min-h-screen flex flex-col" style={{ borderColor: "var(--border-secondary)", backgroundColor: "var(--bg-primary)" }}>
                 {/* Header */}
                 <header className="px-6 md:px-20 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/20 bg-black/50 backdrop-blur-sm">
                     <div className="flex flex-col gap-2 md:gap-5">
