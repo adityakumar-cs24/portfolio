@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 
 const ContributionGraph = ({ username }) => {
   const [months, setMonths] = useState([]);
@@ -7,46 +6,66 @@ const ContributionGraph = ({ username }) => {
   const [hoveredDay, setHoveredDay] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [graphScroller, setGraphScroller] = useState(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const fetchContributions = async () => {
       try {
-        const query = `
-          query {
-            user(login: "${username}") {
-              contributionsCollection {
-                contributionCalendar {
-                  totalContributions
-                  weeks {
-                    contributionDays {
-                      date
-                      contributionCount
-                    }
-                  }
-                }
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(
+          `https://ghchart.rshah.org/409ba5/${username}`,
+          { signal: controller.signal }
+        ).catch(() => null);
+        clearTimeout(timeoutId);
+        if (res && res.ok) {
+          setTotal(0);
+          setMonths([]);
+          setError(true);
+          return;
+        }
+        // Try alternative
+        const res2 = await fetch(
+          `https://github-contributions-api.jogruber.de/v4/${username}?y=2024`,
+          { signal: controller.signal }
+        ).catch(() => null);
+        if (res2 && res2.ok) {
+          const data = await res2.json();
+          if (data && data.contributions) {
+          setTotal(data.total?.total || data.contributions.reduce((sum, d) => sum + (d.count || 0), 0));
+          const weeks = [];
+          let currentWeek = [];
+          data.contributions.forEach((day, idx) => {
+            const date = new Date(day.date);
+            const dayOfWeek = date.getDay();
+            if (idx === 0) {
+              for (let i = 0; i < dayOfWeek; i++) {
+                currentWeek.push(null);
               }
             }
+            currentWeek.push({
+              date: day.date,
+              contributionCount: day.count || 0,
+            });
+            if (currentWeek.length === 7) {
+              weeks.push({ contributionDays: currentWeek });
+              currentWeek = [];
+            }
+          });
+          if (currentWeek.length > 0) {
+            while (currentWeek.length < 7) {
+              currentWeek.push(null);
+            }
+            weeks.push({ contributionDays: currentWeek });
           }
-        `;
-
-        const res = await axios.post(
-          "https://api.github.com/graphql",
-          { query },
-          {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_GITHUB_TOKEN}`,
-            },
-          },
-        );
-
-        const calendar =
-          res.data.data.user.contributionsCollection.contributionCalendar;
-
-        setTotal(calendar.totalContributions);
-        processData(calendar.weeks);
-      } catch (error) {
-        console.error("Error fetching GitHub data:", error);
+          processData(weeks);
+          return;
+        }
+        }
+      } catch (err) {
+        console.error("Error fetching GitHub data:", err);
       }
+      setError(true);
     };
 
     fetchContributions();
@@ -157,6 +176,16 @@ const ContributionGraph = ({ username }) => {
   const handleMouseLeave = () => {
     setHoveredDay(null);
   };
+
+  if (error && months.length === 0) {
+    return (
+      <div className="bg-black text-white rounded-xl font-space relative p-4 border border-white/10">
+        <div className="text-center py-8 text-gray-400 text-sm">
+          Unable to load contributions
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-black text-white rounded-xl font-space relative p-4 border border-white/10">

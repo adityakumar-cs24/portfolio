@@ -1,32 +1,87 @@
+@import './styles/themes.css';
+@import 'lenis/dist/lenis.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
   width: 100%;
-  min-height: 100vh;
-  background-color: #000;
-  background-image: repeating-linear-gradient(45deg,
-      #1b1a1a 0px,
-      #141414 2px,
-      #000 2px,
-      #000 8px);
-  background-repeat: repeat;
-  background-attachment: fixed;
-  color: white;
   overflow-x: hidden;
 }
 
-::selection {
-  background-color: #b2b2d8;
-  color: #000;
+body {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  display: none;
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: background-color 0.3s ease, background-image 0.3s ease;
+}
+
+[data-theme='light'] body::before {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(0, 0, 26, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  z-index: 0;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

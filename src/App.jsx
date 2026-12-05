@@ -1,28 +1,41 @@
-import React from "react";
+import { Suspense, lazy } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
-import { Routes, Route } from "react-router-dom";
-import Projects from "./pages/Projects";
-import Experience from "./pages/Experience";
-import GetInTouch from "./pages/GetInTouch";
-import NotFound from "./pages/NotFound";
-import Resume from "./pages/Resume";
-import Certificates from "./pages/Certificates";
+import { useLenis } from "./hooks/useLenis";
+import ScrollProgress from "./components/ScrollProgress";
+import ParticleBackground from "./components/ui/ParticleBackground";
+import InteractiveOrbs from "./components/ui/InteractiveOrbs";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
 
 const App = () => {
+  useLenis();
+
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/certificates" element={<Certificates />} />
-        <Route path="/contact" element={<GetInTouch />} />
-        <Route path="/resume" element={<Resume />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <SpeedInsights />
-    </>
+    <Router>
+      <div className="min-h-screen">
+        <InteractiveOrbs />
+        <ParticleBackground />
+        <ScrollProgress />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/dashboard"
+            element={
+              <Suspense fallback={<div className="min-h-screen pt-24 text-center" style={{ color: 'var(--text-secondary)' }}>Loading dashboard...</div>}>
+                <Dashboard />
+              </Suspense>
+            }
+          />
+        </Routes>
+        <Footer />
+        <SpeedInsights />
+      </div>
+    </Router>
   );
 };
 

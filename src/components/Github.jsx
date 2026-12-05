@@ -17,9 +17,14 @@ const Github = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="w-full overflow-hidden"
+          className="w-full overflow-x-auto"
         >
-          <ContributionGraph username="IndSumit07" />
+          <img
+            src="https://github-readme-activity-graph.vercel.app/graph?username=IndSumit07&theme=github-compact&hide_border=true&area=true"
+            alt="GitHub Contributions"
+            className="w-full min-w-[800px] max-w-5xl mx-auto"
+            loading="lazy"
+          />
         </motion.div>
       </main>
     </div>
