@@ -89,10 +89,12 @@ const Certificates = () => {
             >
               <div className="w-full aspect-[16/9] bg-[#1a1a1a] flex items-center justify-center overflow-hidden">
                 {cert.image.endsWith(".pdf") ? (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-white/60 group-hover:scale-105 transition-transform duration-300">
-                    <Award size={40} className="text-white/40" />
-                    <span className="text-xs uppercase tracking-wider">PDF Certificate</span>
-                  </div>
+                  <img
+                    src={`/certificates/thumbs/${cert.image.split("/").pop().replace(".pdf",".png")}`}
+                    alt={cert.title}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => { e.target.style.display="none"; e.target.parentElement.innerHTML='<div class="text-white/40 text-sm text-center">Certificate Preview</div>'; }}
+                  />
                 ) : (
                   <img
                     src={cert.image}
