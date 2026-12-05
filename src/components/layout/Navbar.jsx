@@ -12,6 +12,7 @@ const navItems = [
   { name: 'Engineering Lab', href: '#engineering-lab', type: 'hash' },
   { name: 'Coding Profiles', href: '#coding-profiles', type: 'hash' },
   { name: 'Contact', href: '#contact', type: 'hash' },
+  { name: 'Certificates', href: '/certificates', type: 'route' },
   { name: 'Live Stats', href: '/dashboard', type: 'route' }
 ];
 
