@@ -115,11 +115,10 @@ const Certificates = () => {
                             >
                                 <div className="w-full aspect-[16/9] bg-[#1a1a1a] flex items-center justify-center overflow-hidden p-3">
                                     {cert.image.endsWith('.pdf') ? (
-                                        <iframe
-                                            src={`${cert.image}#toolbar=0&navpanes=0&scrollbar=0`}
-                                            title={cert.title}
-                                            className="w-full h-full object-cover rounded-lg pointer-events-none group-hover:scale-105 transition-transform duration-300"
-                                        />
+                                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-white/60 group-hover:scale-105 transition-transform duration-300">
+                                            <Award size={40} className="text-white/40" />
+                                            <span className="text-xs uppercase tracking-wider">PDF Certificate</span>
+                                        </div>
                                     ) : (
                                         <img
                                             src={cert.image}
