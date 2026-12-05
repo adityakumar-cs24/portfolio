@@ -67,8 +67,8 @@ const Certificates = () => {
     ];
 
     return (
-        <div className="w-full min-h-screen bg-black text-white font-space flex justify-center bg-[repeating-linear-gradient(45deg,_#1b1a1a_0px,_#141414_2px,_#000_2px,_#000_8px)] bg-repeat bg-fixed">
-            <div className="w-full max-w-7xl border-l border-r border-white/20 min-h-screen flex flex-col bg-black">
+        <div className="w-full min-h-screen flex justify-center" style={{ backgroundColor: "var(--bg-primary)", color: "var(--text-primary)" }}">
+            <div className="w-full max-w-7xl border-l border-r min-h-screen flex flex-col" style={{ borderColor: "var(--border-secondary)", backgroundColor: "var(--bg-primary)" }}">
                 {/* Header */}
                 <header className="px-6 md:px-20 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/20 bg-black/50 backdrop-blur-sm">
                     <div className="flex flex-col gap-2 md:gap-5">
@@ -83,7 +83,7 @@ const Certificates = () => {
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-base md:text-xl text-white/50 font-light"
+                            className="text-base md:text-xl text-[color:var(--text-secondary)] font-light"
                         >
                             My certifications and achievements.
                         </motion.p>
@@ -119,7 +119,7 @@ const Certificates = () => {
                                             src={`/certificates/thumbs/${cert.image.split("/").pop().replace(".pdf",".png")}`}
                                             alt={cert.title}
                                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                                            onError={(e) => { e.target.style.display="none"; e.target.parentElement.innerHTML='<div class="text-white/40 text-sm text-center">Certificate Preview</div>'; }}
+                                            onError={(e) => { e.target.style.display="none"; e.target.parentElement.innerHTML='<div class="text-[color:var(--text-tertiary)] text-sm text-center">Certificate Preview</div>'; }}
                                         />
                                     ) : (
                                         <img
@@ -129,7 +129,7 @@ const Certificates = () => {
                                             onError={(e) => {
                                                 e.target.style.display = "none";
                                                 e.target.parentElement.innerHTML =
-                                                    '<div class="text-white/40 text-sm text-center">Certificate Preview</div>';
+                                                    '<div class="text-[color:var(--text-tertiary)] text-sm text-center">Certificate Preview</div>';
                                             }}
                                         />
                                     )}
@@ -139,11 +139,11 @@ const Certificates = () => {
                                         <h4 className="text-xl font-semibold mb-2 group-hover:text-[#b2b2d8] transition-colors">
                                             {cert.title}
                                         </h4>
-                                        <p className="text-white/60 text-sm mb-4">
+                                        <p className="text-[color:var(--text-secondary)] text-sm mb-4">
                                             {cert.description}
                                         </p>
                                     </div>
-                                    <div className="flex justify-between items-center text-xs text-white/40 border-t border-white/10 pt-4">
+                                    <div className="flex justify-between items-center text-xs text-[color:var(--text-tertiary)] border-t border-white/10 pt-4">
                                         <span>{cert.issuer}</span>
                                         <span>{cert.date}</span>
                                     </div>
@@ -198,7 +198,7 @@ const Certificates = () => {
                                 <h3 className="text-2xl font-semibold mb-2">
                                     {selectedCertificate.title}
                                 </h3>
-                                <p className="text-white/60">
+                                <p className="text-[color:var(--text-secondary)]">
                                     Issued by {selectedCertificate.issuer} • {selectedCertificate.date}
                                 </p>
                             </div>

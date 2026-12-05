@@ -93,7 +93,7 @@ const Certificates = () => {
                     src={`/certificates/thumbs/${cert.image.split("/").pop().replace(".pdf",".png")}`}
                     alt={cert.title}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => { e.target.style.display="none"; e.target.parentElement.innerHTML='<div class="text-white/40 text-sm text-center">Certificate Preview</div>'; }}
+                    onError={(e) => { e.target.style.display="none"; e.target.parentElement.innerHTML='<div class="text-[color:var(--text-tertiary)] text-sm text-center">Certificate Preview</div>'; }}
                   />
                 ) : (
                   <img
@@ -103,7 +103,7 @@ const Certificates = () => {
                     onError={(e) => {
                       e.target.style.display = "none";
                       e.target.parentElement.innerHTML =
-                        '<div class="text-white/40 text-sm text-center">Certificate Preview</div>';
+                        '<div class="text-[color:var(--text-tertiary)] text-sm text-center">Certificate Preview</div>';
                     }}
                   />
                 )}
@@ -114,7 +114,7 @@ const Certificates = () => {
                     {cert.title}
                   </h5>
                 </div>
-                <div className="flex justify-between items-center text-[10px] text-white/40 mt-2 pt-2 border-t border-white/10">
+                <div className="flex justify-between items-center text-[10px] text-[color:var(--text-tertiary)] mt-2 pt-2 border-t border-white/10">
                   <span>{cert.issuer}</span>
                   <span>{cert.date}</span>
                 </div>
@@ -175,7 +175,7 @@ const Certificates = () => {
                 <h3 className="text-lg md:text-2xl font-semibold mb-2">
                   {selectedCertificate.title}
                 </h3>
-                <p className="text-sm md:text-base text-white/60">
+                <p className="text-sm md:text-base text-[color:var(--text-secondary)]">
                   Issued by {selectedCertificate.issuer} •{" "}
                   {selectedCertificate.date}
                 </p>
