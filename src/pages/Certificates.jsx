@@ -75,7 +75,7 @@ const Certificates = () => {
                         <motion.h3
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="text-4xl md:text-6xl lg:text-8xl font-bold"
+                            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}
                         >
                             Certificates
                         </motion.h3>
