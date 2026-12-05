@@ -35,7 +35,7 @@ const Resume = () => {
 
         <a
           href={resumeUrl}
-          download="Sumit_Kumar_Resume.pdf"
+          download="Aditya_Kumar_Resume.pdf"
           className="flex items-center gap-2 bg-[#1C1C1F] hover:bg-[#2a2a2d] text-white px-4 py-2 rounded-lg border border-white/10 transition-all text-sm"
         >
           <FileDown size={18} />
