@@ -7,10 +7,10 @@ import Magnetic from '../ui/Magnetic';
 const navItems = [
   { name: 'Home', href: '#home', type: 'hash' },
   { name: 'About', href: '#about', type: 'hash' },
+  { name: 'Skills', href: '#skills', type: 'hash' },
   { name: 'Projects', href: '#projects', type: 'hash' },
   { name: 'Engineering Lab', href: '#engineering-lab', type: 'hash' },
   { name: 'Coding Profiles', href: '#coding-profiles', type: 'hash' },
-  { name: 'Skills', href: '#skills', type: 'hash' },
   { name: 'Contact', href: '#contact', type: 'hash' },
   { name: 'Live Stats', href: '/dashboard', type: 'route' }
 ];
@@ -90,7 +90,7 @@ const Navbar = () => {
       <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
         <div className="flex items-center h-16 w-full">
           <div className="mr-auto">
-            <Magnetic strength={0.25}>
+            <div>
               <Link
                 to="/"
                 onClick={(e) => {
@@ -116,7 +116,7 @@ const Navbar = () => {
                 </div>
                 <span className="text-lg font-semibold hidden sm:block">Aditya Kumar</span>
               </Link>
-            </Magnetic>
+            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -126,7 +126,7 @@ const Navbar = () => {
                 if (item.type === 'route') {
                   const isActive = location.pathname === item.href;
                   return (
-                    <Magnetic key={item.name} strength={0.2}>
+                    <div>
                       <Link
                         to={item.href}
                         className="magnetic text-sm transition-all duration-200 relative py-1 px-1"
@@ -146,13 +146,13 @@ const Navbar = () => {
                           />
                         )}
                       </Link>
-                    </Magnetic>
+                    </div>
                   );
                 }
                 const section = item.href.substring(1);
                 const isActive = location.pathname === '/' && activeSection === section;
                 return (
-                  <Magnetic key={item.name} strength={0.2}>
+                  <div>
                     <a
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item.href, item.type)}
@@ -173,21 +173,21 @@ const Navbar = () => {
                         />
                       )}
                     </a>
-                  </Magnetic>
+                  </div>
                 );
               })}
-              <Magnetic strength={0.3}>
+              <div>
                 <ThemeToggle />
-              </Magnetic>
+              </div>
             </div>
           </div>
 
           {/* Mobile menu button */}
           <div className="md:hidden flex items-center space-x-2">
-            <Magnetic strength={0.3}>
+            <div>
               <ThemeToggle />
-            </Magnetic>
-            <Magnetic strength={0.3}>
+            </div>
+            <div>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="magnetic p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -199,7 +199,7 @@ const Navbar = () => {
               >
                 {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
               </button>
-            </Magnetic>
+            </div>
           </div>
         </div>
       </div>

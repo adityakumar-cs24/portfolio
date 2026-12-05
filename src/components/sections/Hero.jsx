@@ -101,7 +101,7 @@ const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
         >
-          <Magnetic strength={0.4}>
+          <div>
             <button
               onClick={handleScrollToProjects}
               className="magnetic px-8 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -122,24 +122,23 @@ const Hero = () => {
               View Projects
               <ArrowDown size={18} aria-hidden="true" />
             </button>
-          </Magnetic>
+          </div>
 
-          <Magnetic strength={0.3}>
-            <button
-              disabled
-              className="magnetic px-8 py-3 rounded-lg font-medium border flex items-center gap-2 opacity-40 cursor-not-allowed"
+          <div>
+            <a
+              href="/Sumit_Kumar_Resume.pdf"
+              download="Aditya_Resume.pdf"
+              className="magnetic px-8 py-3 rounded-lg font-medium border flex items-center gap-2"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-secondary)',
-                color: 'var(--text-tertiary)'
+                color: 'var(--text-primary)'
               }}
-              aria-disabled="true"
-              title="Resume coming soon"
             >
               <Download size={18} />
               Download Resume
-            </button>
-          </Magnetic>
+            </a>
+          </div>
         </motion.div>
 
         <motion.div
@@ -148,7 +147,7 @@ const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
           className="flex items-center justify-center gap-6"
         >
-          <Magnetic strength={0.5}>
+          <div>
             <a
               href={personalInfo.social.github}
               target="_blank"
@@ -167,8 +166,8 @@ const Hero = () => {
             >
               <Github size={24} />
             </a>
-          </Magnetic>
-          <Magnetic strength={0.5}>
+          </div>
+          <div>
             <a
               href={personalInfo.social.linkedin}
               target="_blank"
@@ -187,7 +186,7 @@ const Hero = () => {
             >
               <Linkedin size={24} />
             </a>
-          </Magnetic>
+          </div>
         </motion.div>
       </div>
     </section>

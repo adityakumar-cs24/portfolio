@@ -5,6 +5,7 @@ import Projects from "../components/sections/Projects";
 import EngineeringLab from "../components/sections/EngineeringLab";
 import CodingProfiles from "../components/sections/CodingProfiles";
 import Skills from "../components/sections/Skills";
+import Certificates from "../components/Certificates";
 import Contact from "../components/sections/Contact";
 
 const Home = () => {
@@ -12,10 +13,11 @@ const Home = () => {
     <main>
       <Hero />
       <About />
+      <Skills />
       <Projects />
       <EngineeringLab />
       <CodingProfiles />
-      <Skills />
+      <Certificates />
       <Contact />
     </main>
   );

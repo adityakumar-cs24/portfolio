@@ -32,19 +32,13 @@ const GetInTouch = () => {
           Have a project in mind? Let's create something amazing.
         </motion.p>
         
-        <motion.button 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
+        <button
           onClick={() => navigate('/contact')}
           className="flex justify-center items-center gap-3 px-8 py-4 rounded-full border border-white/20 bg-white/5 hover:bg-white hover:text-black hover:border-white transition-all duration-300 group cursor-pointer"
         >
           <span className="text-lg font-medium">Get in touch</span>
           <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
-        </motion.button>
+        </button>
       </main>
     </div>
   );

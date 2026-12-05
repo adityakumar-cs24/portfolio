@@ -46,7 +46,7 @@ const Contact = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-8">
-              <Magnetic strength={0.2}>
+              <div>
                 <a
                   href={`mailto:${email}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-[1.02]"
@@ -59,9 +59,9 @@ const Contact = () => {
                   Email Me
                   <ArrowUpRight size={16} />
                 </a>
-              </Magnetic>
+              </div>
 
-              <Magnetic strength={0.2}>
+              <div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -76,11 +76,11 @@ const Contact = () => {
                   {copied ? <Check size={18} /> : <Copy size={18} />}
                   {copied ? 'Copied!' : email}
                 </button>
-              </Magnetic>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3 justify-center items-center">
-              <Magnetic strength={0.25}>
+              <div>
                 <a
                   href={personalInfo.social.github}
                   target="_blank"
@@ -103,9 +103,9 @@ const Contact = () => {
                   <Github size={18} />
                   GitHub
                 </a>
-              </Magnetic>
+              </div>
 
-              <Magnetic strength={0.25}>
+              <div>
                 <a
                   href={personalInfo.social.linkedin}
                   target="_blank"
@@ -128,7 +128,7 @@ const Contact = () => {
                   <Linkedin size={18} />
                   LinkedIn
                 </a>
-              </Magnetic>
+              </div>
             </div>
           </div>
         </SpotlightCard>

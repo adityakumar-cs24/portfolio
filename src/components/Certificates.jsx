@@ -7,28 +7,55 @@ const Certificates = () => {
   const navigate = useNavigate();
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
-  const certificates = [{
+  const certificates = [
+    {
       id: 1,
-      title: "Participation Certificate - SIH 2025",
-      image:
-        "https://res.cloudinary.com/dwfwpivrm/image/upload/v1763626473/SIH_io2ae2.jpg",
-      issuer: "GLA University, Mathura",
-      date: "2025",
+      title: "Adobe Hackathon Certificate",
+      image: "/certificates/Adobe%20Hackathon%20Certificate.pdf",
+      issuer: "Adobe",
+      date: "9 Aug 2026",
     },
     {
       id: 2,
-      title: "Letter of Appreciation - APGC Conference",
-      image:
-        "https://res.cloudinary.com/dwfwpivrm/image/upload/v1763626476/APGC_o8iqsb.jpg",
-      issuer: "GLA University",
-      date: "2025",
+      title: "Problem Solving (Basic)",
+      image: "/certificates/problem_solving_basic%20certificate%20%283%29.pdf",
+      issuer: "HackerRank",
+      date: "21 Nov 2024",
     },
     {
       id: 3,
-      title: "Next.js Course Completion",
-      image: "/next-js-gfg.png",
-      issuer: "GeeksforGeeks",
-      date: "2026",
+      title: "Problem Solving (Intermediate)",
+      image: "/certificates/problem_solving_intermediate%20certificate%20%282%29_compressed.pdf",
+      issuer: "HackerRank",
+      date: "21 Nov 2024",
+    },
+    {
+      id: 4,
+      title: "SQL (Basic)",
+      image: "/certificates/sql_basic%20certificate.pdf",
+      issuer: "HackerRank",
+      date: "31 Mar 2026",
+    },
+    {
+      id: 5,
+      title: "SQL (Intermediate)",
+      image: "/certificates/sql_intermediate%20certificate_compressed.pdf",
+      issuer: "HackerRank",
+      date: "31 Mar 2026",
+    },
+    {
+      id: 6,
+      title: "SQL (Advanced)",
+      image: "/certificates/sql_advanced%20certificate.pdf",
+      issuer: "HackerRank",
+      date: "31 Mar 2026",
+    },
+    {
+      id: 7,
+      title: "JOVAC Training Completion",
+      image: "/certificates/Aditya%20Kumar%20%281%29.pdf",
+      issuer: "GLA University",
+      date: "31 Oct 2026",
     },
   ];
 
@@ -49,7 +76,7 @@ const Certificates = () => {
 
       {/* Certificates Grid */}
       <main className="p-6 md:p-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {certificates.map((cert, index) => (
             <motion.div
               key={cert.id}
@@ -60,7 +87,7 @@ const Certificates = () => {
               onClick={() => setSelectedCertificate(cert)}
               className="group relative border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-white/30 transition-all duration-300 bg-[#111111] flex flex-col"
             >
-              <div className="w-full aspect-[4/3] bg-[#1a1a1a] flex items-center justify-center overflow-hidden">
+              <div className="w-full aspect-[16/9] bg-[#1a1a1a] flex items-center justify-center overflow-hidden">
                 {cert.image.endsWith(".pdf") ? (
                   <iframe
                     src={`${cert.image}#toolbar=0&navpanes=0&scrollbar=0`}
@@ -80,13 +107,13 @@ const Certificates = () => {
                   />
                 )}
               </div>
-              <div className="p-4 flex-1 flex flex-col justify-between">
+              <div className="p-3 flex-1 flex flex-col justify-between">
                 <div>
-                  <h5 className="font-semibold text-base mb-1 group-hover:text-[#b2b2d8] transition-colors line-clamp-2">
+                  <h5 className="font-semibold text-sm mb-1 group-hover:text-[#b2b2d8] transition-colors line-clamp-2">
                     {cert.title}
                   </h5>
                 </div>
-                <div className="flex justify-between items-center text-xs text-white/40 mt-3 pt-3 border-t border-white/10">
+                <div className="flex justify-between items-center text-[10px] text-white/40 mt-2 pt-2 border-t border-white/10">
                   <span>{cert.issuer}</span>
                   <span>{cert.date}</span>
                 </div>
