@@ -60,7 +60,7 @@ const Certificates = () => {
   ];
 
   return (
-    <div className="w-full bg-black text-white border border-white/20 font-space overflow-hidden h-auto">
+    <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border-primary)', borderRadius: '1rem' }}>
       {/* Header */}
       <header className="w-full px-6 md:px-10 h-[75px] border-white/20 border-b flex justify-between items-center bg-black/50 backdrop-blur-sm sticky top-0 z-30">
         <span className="text-2xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
