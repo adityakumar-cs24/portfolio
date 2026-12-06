@@ -1,10 +1,8 @@
 import { ExternalLink, Award } from "lucide-react";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Certificates = () => {
-  const navigate = useNavigate();
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const certificates = [
@@ -61,19 +59,6 @@ const Certificates = () => {
 
   return (
     <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: "transparent", color: "var(--text-primary)" }}>
-      {/* Header */}
-      <header className="w-full px-6 md:px-10 h-[75px] border-white/20 border-b flex justify-between items-center bg-black/50 backdrop-blur-sm sticky top-0 z-30">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
-          Certificates
-        </h2>
-        <div
-          onClick={() => navigate("/certificates")}
-          className="bg-[#1C1C1F] px-4 py-2 rounded-lg border border-white/10 cursor-pointer hover:bg-[#222226] hover:border-white/30 transition-all duration-300 text-sm md:text-base"
-        >
-          See all
-        </div>
-      </header>
-
       {/* Certificates Grid */}
       <main className="p-6 md:p-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
