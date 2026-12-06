@@ -28,15 +28,24 @@ const Navbar = () => {
 
       if (location.pathname !== '/') return;
 
-      const sections = ['home', 'about', 'projects', 'engineering-lab', 'coding-profiles', 'skills', 'contact'];
-      const current = sections.find(section => {
+      const sections = ['home', 'about', 'skills', 'projects', 'engineering-lab', 'coding-profiles', 'certificates', 'contact'];
+      const navOffset = 80;
+      let current = null;
+      for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
+          if (rect.top <= navOffset + 20) {
+            current = section;
+          } else {
+            break;
+          }
         }
-        return false;
-      });
+      }
+      // Force last section active when at bottom of page
+      if (!current || (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+        current = sections[sections.length - 1];
+      }
       if (current) {
         setActiveSection(current);
       }
