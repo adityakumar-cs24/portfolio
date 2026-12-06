@@ -120,12 +120,7 @@ const Certificates = () => {
                 </div>
               </div>
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                <span className="text-white font-medium flex items-center gap-2">
-                  <Award size={18} /> View Certificate
-                </span>
-              </div>
+
             </motion.div>
           ))}
         </div>
