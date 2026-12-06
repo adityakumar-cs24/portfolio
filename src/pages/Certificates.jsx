@@ -111,7 +111,7 @@ const Certificates = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: index * 0.1 }}
                                 onClick={() => setSelectedCertificate(cert)}
-                                className="group relative border border-white/10 rounded-xl overflow-hidden cursor-pointer hover:border-white/30 transition-all duration-300 bg-[#111111] flex flex-col"
+                                className="group relative rounded-xl overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-0.5 flex flex-col" style={{ backgroundColor: "var(--bg-tertiary)", border: "1px solid var(--border-secondary)" }}
                             >
                                 <div className="w-full aspect-[16/9] bg-[#1a1a1a] flex items-center justify-center overflow-hidden p-3">
                                     {cert.image.endsWith('.pdf') ? (
@@ -178,7 +178,7 @@ const Certificates = () => {
                                 <span className="text-white text-2xl">×</span>
                             </button>
 
-                            <div className="w-full bg-[#111111] flex items-center justify-center p-4 md:p-8">
+                            <div className="w-full flex items-center justify-center p-4 md:p-8" style={{ backgroundColor: "var(--bg-tertiary)" }}>
                                 {selectedCertificate.image.endsWith('.pdf') ? (
                                     <iframe
                                         src={selectedCertificate.image}
