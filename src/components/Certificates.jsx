@@ -60,7 +60,7 @@ const Certificates = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border-primary)', borderRadius: '1rem' }}>
+    <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: "transparent", color: "var(--text-primary)" }}>
       {/* Header */}
       <header className="w-full px-6 md:px-10 h-[75px] border-white/20 border-b flex justify-between items-center bg-black/50 backdrop-blur-sm sticky top-0 z-30">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
