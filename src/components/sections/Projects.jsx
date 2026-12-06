@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from '../ui/SectionHeading';
 import { Github, Code } from 'lucide-react';
 import { projects } from '../../data/projects';
 import SpotlightCard from '../ui/SpotlightCard';
@@ -8,10 +9,7 @@ const Projects = () => {
     <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            Featured Projects
-          </h2>
-          <div className="w-16 h-1" style={{ backgroundColor: 'var(--accent-primary)' }}></div>
+          <SectionHeading>Featured Projects</SectionHeading>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

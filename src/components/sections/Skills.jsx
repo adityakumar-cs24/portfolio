@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from '../ui/SectionHeading';
 import { skillCategories } from '../../data/skills';
 import SpotlightCard from '../ui/SpotlightCard';
 import { ScrollRevealText } from '../ui/ScrollReveal';
@@ -60,10 +61,7 @@ const Skills = () => {
     <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            <ScrollRevealText text="Technical Skills" />
-          </h2>
-          <div className="w-16 h-1" style={{ backgroundColor: 'var(--accent-primary)' }}></div>
+          <SectionHeading>Technical Skills</SectionHeading>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

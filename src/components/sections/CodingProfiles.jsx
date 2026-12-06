@@ -6,6 +6,7 @@ import { SiLeetcode, SiCodeforces, SiCodechef, SiGeeksforgeeks } from 'react-ico
 import { FaGithub } from 'react-icons/fa';
 import { BsCodeSquare } from 'react-icons/bs';
 import { ScrollRevealText } from '../ui/ScrollReveal';
+import SectionHeading from '../ui/SectionHeading';
 
 const AtCoderIcon = () => (
   <img
@@ -331,9 +332,7 @@ const CodingProfiles = () => {
     <section id="coding-profiles" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-            <ScrollRevealText text="Coding Profiles & Problem Solving" />
-          </h2>
+          <SectionHeading>Coding Profiles & Problem Solving</SectionHeading>
           <div className="w-20 h-1 mb-4" style={{ backgroundColor: 'var(--accent-primary)' }}></div>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
             Consistent practice across multiple platforms

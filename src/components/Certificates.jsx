@@ -1,6 +1,7 @@
 import { ExternalLink, Award } from "lucide-react";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import SectionHeading from "./ui/SectionHeading";
 
 const Certificates = () => {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
@@ -59,6 +60,9 @@ const Certificates = () => {
 
   return (
     <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: "transparent", color: "var(--text-primary)" }}>
+      <div className="px-6 md:px-10 pt-6">
+        <SectionHeading>Certificates</SectionHeading>
+      </div>
       {/* Certificates Grid */}
       <main className="p-6 md:p-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

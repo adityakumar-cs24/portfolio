@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from '../ui/SectionHeading';
 import { Database, Zap, Network, Shield, Clock, GitBranch } from 'lucide-react';
 import { ScrollRevealText } from '../ui/ScrollReveal';
 

@@ -4,6 +4,7 @@ import { personalInfo } from '../../data/personal';
 import { ScrollRevealText } from '../ui/ScrollReveal';
 import SpotlightCard from '../ui/SpotlightCard';
 import Magnetic from '../ui/Magnetic';
+import SectionHeading from '../ui/SectionHeading';
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);

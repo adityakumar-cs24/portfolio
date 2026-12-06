@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeading from '../ui/SectionHeading';
 import RevealOnScroll from '../RevealOnScroll';
 import ScrollReveal, { ScrollRevealText } from '../ui/ScrollReveal';
 
@@ -8,10 +9,7 @@ const About = () => {
       <div className="max-w-4xl mx-auto">
         <RevealOnScroll>
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            <ScrollRevealText text="About Me" />
-          </h2>
-          <div className="w-16 h-1" style={{ backgroundColor: 'var(--accent-primary)' }}></div>
+          <SectionHeading>About Me</SectionHeading>
         </div>
 
         <div className="space-y-6">
