@@ -333,7 +333,6 @@ const CodingProfiles = () => {
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
           <SectionHeading>Coding Profiles & Problem Solving</SectionHeading>
-          <div className="w-20 h-1 mb-4" style={{ backgroundColor: 'var(--accent-primary)' }}></div>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
             Consistent practice across multiple platforms
           </p>
