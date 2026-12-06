@@ -13,7 +13,6 @@ const navItems = [
   { name: 'Coding Profiles', href: '#coding-profiles', type: 'hash' },
   { name: 'Certificates', href: '#certificates', type: 'hash' },
   { name: 'Contact', href: '#contact', type: 'hash' },
-  { name: 'Live Stats', href: '/dashboard', type: 'route' }
 ];
 
 const Navbar = () => {

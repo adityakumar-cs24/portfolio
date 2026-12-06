@@ -1,4 +1,3 @@
-import { Suspense, lazy } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
@@ -9,7 +8,6 @@ import ScrollProgress from "./components/ScrollProgress";
 import ParticleBackground from "./components/ui/ParticleBackground";
 import InteractiveOrbs from "./components/ui/InteractiveOrbs";
 
-const Dashboard = lazy(() => import("./pages/Dashboard"));
 
 const App = () => {
   useLenis();
@@ -23,14 +21,6 @@ const App = () => {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route
-            path="/dashboard"
-            element={
-              <Suspense fallback={<div className="min-h-screen pt-24 text-center" style={{ color: 'var(--text-secondary)' }}>Loading dashboard...</div>}>
-                <Dashboard />
-              </Suspense>
-            }
-          />
         </Routes>
         <Footer />
         <SpeedInsights />

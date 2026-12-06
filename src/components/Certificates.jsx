@@ -59,7 +59,7 @@ const Certificates = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden h-auto" style={{ backgroundColor: "transparent", color: "var(--text-primary)" }}>
+    <div id="certificates" className="w-full overflow-hidden h-auto" style={{ backgroundColor: "transparent", color: "var(--text-primary)" }}>
       <div className="px-6 md:px-10 pt-6">
         <SectionHeading>Certificates</SectionHeading>
       </div>
