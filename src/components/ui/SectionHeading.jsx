@@ -4,7 +4,7 @@ const SectionHeading = ({ children }) => {
   return (
     <div className="mb-8">
       <h2
-        className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight"
+        className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight"
         style={{ color: 'var(--text-primary)' }}
       >
         {children}
