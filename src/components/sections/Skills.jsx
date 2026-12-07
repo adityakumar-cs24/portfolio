@@ -56,6 +56,35 @@ const skillIcons = {
   "Postman": <SiPostman className="text-[#ff6c37]" />
 };
 
+
+const skillColors = {
+  "Java": "#f89820",
+  "JavaScript": "#f7df1e",
+  "SQL": "#336791",
+  "Node.js": "#68a063",
+  "Express.js": "var(--text-primary)",
+  "REST APIs": "var(--accent-primary)",
+  "Authentication": "var(--accent-primary)",
+  "JWT": "var(--accent-primary)",
+  "Socket.IO": "var(--text-primary)",
+  "PostgreSQL": "#336791",
+  "MongoDB": "#47a248",
+  "Redis": "#dc382d",
+  "Docker": "#2496ed",
+  "BullMQ": "var(--accent-primary)",
+  "Data Structures and Algorithms": "var(--accent-primary)",
+  "Object-Oriented Programming": "var(--accent-primary)",
+  "DBMS": "var(--accent-primary)",
+  "Operating Systems": "var(--accent-primary)",
+  "Computer Networks": "var(--accent-primary)",
+  "System Design": "var(--accent-primary)",
+  "Git": "#f05032",
+  "GitHub": "var(--text-primary)",
+  "VS Code": "#0078d4",
+  "IntelliJ IDEA": "var(--text-primary)",
+  "Postman": "#ff6c37"
+};
+
 const Skills = () => {
   return (
     <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8">
@@ -95,6 +124,12 @@ const Skills = () => {
                       backgroundColor: 'var(--bg-tertiary)',
                       color: 'var(--text-secondary)',
                       border: '1px solid var(--border-secondary)'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = skillColors[skill] || 'var(--accent-primary)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--border-secondary)';
                     }}
                   >
                     <span className="text-base flex items-center">
