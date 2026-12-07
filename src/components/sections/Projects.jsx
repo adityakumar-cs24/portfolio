@@ -33,6 +33,30 @@ const Projects = () => {
                       e.currentTarget.style.boxShadow = 'var(--shadow-md)';
                     }}
                   >
+                    {project.thumbnail && project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block mb-4 -mx-6 -mt-6 overflow-hidden rounded-t-xl group relative"
+                        style={{ aspectRatio: '16 / 10' }}
+                        aria-label={`Open ${project.name} live demo`}
+                      >
+                        <img
+                          src={project.thumbnail}
+                          alt={`${project.name} landing page screenshot`}
+                          loading="lazy"
+                          width={800}
+                          height={500}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: 'rgba(0,0,0,0.35)' }}>
+                          <span className="text-sm font-medium text-white px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(139,92,246,0.85)' }}>
+                            Open Live Demo
+                          </span>
+                        </div>
+                      </a>
+                    )}
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">

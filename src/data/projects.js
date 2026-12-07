@@ -68,6 +68,7 @@ export const projects = [
     longDescription: "A real-time multiplayer typing competition platform where players race in shared rooms with live typing progress, server-side score calculation, account and guest authentication, and persisted race results, statistics, and leaderboards.",
     github: "https://github.com/codeWithAdarsh14/B-tech_ICP_IA_03",
     liveUrl: "https://b-tech-icp-ia-03.vercel.app/",
+    thumbnail: "/projects/typeracer.png",
     team: true,
     role: "Full Stack Development",
     contributions: [
@@ -115,6 +116,7 @@ export const projects = [
     longDescription: "A full-stack freight optimization platform that matches compatible backhaul cargo to trucks already committed to a fixed onward route using deterministic, fail-closed eligibility rules, transparent baseline ranking, and auditable matching runs.",
     github: "https://github.com/aaryan-rawal/Optifrieght_AI",
     liveUrl: "https://frontend-omega-liart-13.vercel.app/",
+    thumbnail: "/projects/optifrieght.png",
     team: true,
     role: "Company Portal Backend",
     contributions: [
