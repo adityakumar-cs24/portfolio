@@ -126,8 +126,8 @@ const Hero = () => {
 
           <div>
             <a
-              href="/Aditya_CV(6).pdf"
-              download="Aditya_CV(6).pdf"
+              href="/Aditya_CV.pdf"
+              download="Aditya_CV.pdf"
               className="magnetic px-8 py-3 rounded-lg font-medium border flex items-center gap-2"
               style={{
                 backgroundColor: 'var(--bg-card)',
